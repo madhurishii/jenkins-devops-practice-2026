@@ -10,6 +10,6 @@ public class AppTest {
 
         int result = app.add(10, 20);
 
-        assertEquals(40, result);
+        assertEquals(30, result);
     }
 }
