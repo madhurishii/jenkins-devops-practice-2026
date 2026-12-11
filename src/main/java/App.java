@@ -1,10 +1,49 @@
-public class App {
 
-    public static int add(int a, int b) {
-        return a + b;
+pipeline {
+    agent any
+
+    tools {
+        maven 'Maven-3.10.3'
     }
 
-    public static void main(String[] args) {
-        System.out.println("Hello! My second Jenkins CI build is successful.");
+    stages {
+
+        stage('Build') {
+            steps {
+                bat 'mvn clean compile'
+            }
+        }
+
+        stage('Test') {
+            steps {
+                bat 'mvn test'
+            }
+        }
+
+        stage('Package') {
+            steps {
+                bat 'mvn package -DskipTests'
+            }
+        }
+
+        stage('Archive Artifact') {
+            steps {
+                archiveArtifacts artifacts: 'target/*.jar', fingerprint: true
+            }
+        }
+    }
+
+    post {
+        success {
+            echo 'Pipeline completed successfully!'
+        }
+
+        failure {
+            echo 'Pipeline failed. Please check the logs.'
+        }
+
+        always {
+            echo 'Pipeline execution completed.'
+        }
     }
 }
