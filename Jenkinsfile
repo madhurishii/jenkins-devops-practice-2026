@@ -43,7 +43,7 @@ pipeline {
         stage('Show Environment') {
             steps {
                 echo "Selected environment: ${params.ENVIRONMENT}"
-        echo "Application version: ${params.APP_VERSION}""
+        echo "Application version: ${params.APP_VERSION}"
             }
         }
     }
