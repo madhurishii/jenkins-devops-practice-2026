@@ -2,12 +2,18 @@ pipeline {
     agent any
 
     parameters {
-        string(
-    name: 'APP_VERSION',
-    defaultValue: '1.0',
-    description: 'Enter application version'
-)
-    }
+    choice(
+        name: 'ENVIRONMENT',
+        choices: ['DEV', 'TEST', 'PROD'],
+        description: 'Select deployment environment'
+    )
+
+    string(
+        name: 'APP_VERSION',
+        defaultValue: '1.0',
+        description: 'Enter application version'
+    )
+}
 
     tools {
         maven 'Maven-3.10.3'
