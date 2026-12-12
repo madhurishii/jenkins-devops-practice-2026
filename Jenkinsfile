@@ -1,6 +1,14 @@
-
+```groovy
 pipeline {
     agent any
+
+    parameters {
+        choice(
+            name: 'ENVIRONMENT',
+            choices: ['DEV', 'TEST', 'PROD'],
+            description: 'Select deployment environment'
+        )
+    }
 
     tools {
         maven 'Maven-3.10.3'
@@ -32,6 +40,12 @@ pipeline {
                 archiveArtifacts artifacts: 'target/*.jar', fingerprint: true
             }
         }
+
+        stage('Show Environment') {
+            steps {
+                echo "Selected environment: ${params.ENVIRONMENT}"
+            }
+        }
     }
 
     post {
@@ -48,3 +62,4 @@ pipeline {
         }
     }
 }
+```
