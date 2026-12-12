@@ -8,8 +8,8 @@ public class AppTest {
     public void testAddition() {
         App app = new App();
 
-        int result = app.add(10, 20);
+        int result = app.add(20, 20);
 
-        assertEquals(30, result);
+        assertEquals(40, result);
     }
 }
